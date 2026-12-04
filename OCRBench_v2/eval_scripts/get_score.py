@@ -112,12 +112,17 @@ def main():
     for key, score in cn_averages.items():
         print(f"{key}: {score:.3f} (Count: {len(cn_scores[key])})")
 
-    score_en_overall = sum(en_averages.values()) / len(en_averages)
-    score_cn_overall = sum(cn_averages.values()) / len(cn_averages)
-
     print("\nOverall Scores:")
-    print(f"English Overall Score: {score_en_overall:.3f}")
-    print(f"Chinese Overall Score: {score_cn_overall:.3f}")
+    for language, scores, averages in (
+        ("English", en_scores, en_averages),
+        ("Chinese", cn_scores, cn_averages),
+    ):
+        missing = [name for name in scores if name not in averages]
+        if missing:
+            print(f"{language} results incomplete (missing capabilities: {', '.join(missing)})")
+        else:
+            overall = sum(averages.values()) / len(averages)
+            print(f"{language} Overall Score: {overall:.3f}")
 
     print("End of Code!")
 
