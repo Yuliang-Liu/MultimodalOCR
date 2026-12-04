@@ -186,19 +186,27 @@ def convert_markdown_table_to_html(markdown_table):
     """
     Converts a markdown table to the corresponding html string for TEDS computation.
     """
-    # remove extra code block tokens like '```markdown' and '```
-    markdown_table = markdown_table.strip('```markdown').strip('```').strip() 
-    row_str_list = markdown_table.split('\n')
-    # extra the first header row and other data rows
-    valid_row_str_list = [row_str_list[0]]+row_str_list[2:]
+    row_str_list = markdown_table.strip().splitlines()
+    if row_str_list and row_str_list[0].strip().lower() in ("```", "```markdown"):
+        row_str_list = row_str_list[1:]
+        if row_str_list and row_str_list[-1].strip() == "```":
+            row_str_list.pop()
+    # Skip the delimiter row between the header and data.
+    valid_row_str_list = row_str_list[:1] + row_str_list[2:]
     table_rows = []
     for row_str in valid_row_str_list:
-        one_row = []
-        for cell in row_str.strip().split('|')[1:-1]:
-            if set(cell) != set(' '):
-                one_row.append(cell.strip())
-            else:
-                one_row.append(' ')
+        cells = re.split(r"(?<!\\)\|", row_str.strip())
+        if not table_rows and len(cells) == 1:
+            cells = []
+        else:
+            if cells[0] == "":
+                cells.pop(0)
+            if cells and cells[-1] == "":
+                cells.pop()
+        one_row = [cell.strip().replace(r"\|", "|") or " " for cell in cells]
+        if table_rows:
+            # Data rows may omit trailing empty cells.
+            one_row.extend([" "] * (len(table_rows[0]) - len(one_row)))
         table_rows.append(one_row)
     # build html string based on table rows
     html_str = convert_table_to_html_str(table_rows)
