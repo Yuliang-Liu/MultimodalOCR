@@ -1,4 +1,5 @@
 apted
+lynxteds
 distance
 evaluate==0.4.6
 func_timeout
