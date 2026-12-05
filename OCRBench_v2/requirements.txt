@@ -1,6 +1,7 @@
 numpy
 distance
 apted
+lynxteds
 lxml
 zss
 Levenshtein
