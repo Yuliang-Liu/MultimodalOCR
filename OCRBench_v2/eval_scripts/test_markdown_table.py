@@ -31,6 +31,16 @@ class MarkdownTableTests(unittest.TestCase):
         self.assertEqual(cells(table), expected)
         self.assertEqual(cells("```markdown\n" + table + "\n```"), expected)
 
+    def test_blank_lines_bound_the_table(self):
+        table = "x | y\n--- | ---\n0 | 20\n1 | 10\n2 | 0"
+        expected = convert_markdown_table_to_html(table)
+        for prediction in (
+            "```markdown\n \t\n" + table + "\n\n```",
+            table + "\n \t\nThe table has three data rows.",
+        ):
+            with self.subTest(prediction=prediction):
+                self.assertEqual(convert_markdown_table_to_html(prediction), expected)
+
     def test_escaped_pipe_in_an_edge_cell_and_empty_interior_cell(self):
         table = "field | blank | label\n--- | --- | ---\nA\\|B | | final\\|"
         self.assertEqual(cells(table)[1], ["A|B", " ", "final|"])

@@ -15,7 +15,7 @@ import json
 import ipdb
 import distance
 from apted import APTED, Config
-from itertools import product
+from itertools import dropwhile, product
 from apted.helpers import Tree
 from lxml import etree, html
 from collections import deque
@@ -191,10 +191,13 @@ def convert_markdown_table_to_html(markdown_table):
         row_str_list = row_str_list[1:]
         if row_str_list and row_str_list[-1].strip() == "```":
             row_str_list.pop()
-    # Skip the delimiter row between the header and data.
-    valid_row_str_list = row_str_list[:1] + row_str_list[2:]
     table_rows = []
-    for row_str in valid_row_str_list:
+    lines = dropwhile(lambda line: not line.strip(), row_str_list)
+    for index, row_str in enumerate(lines):
+        if not row_str.strip():
+            break
+        if index == 1:  # Delimiter between the header and data
+            continue
         cells = re.split(r"(?<!\\)\|", row_str.strip())
         if not table_rows and len(cells) == 1:
             cells = []
