@@ -1,4 +1,4 @@
-**This is the repository of the [OCRBench](./OCRBench/README.md) & [OCRBench v2](./OCRBench_v2/README.md) & [MDPBench](./MDPBench/README.md).**
+**This is the repository of the [OCRBench](./OCRBench/README.md) & [OCRBench v2](./OCRBench_v2/README.md) & [OCRBench v2.2](./OCRBench_v2_2/README.md) & [MDPBench](./MDPBench/README.md).**
 
 ## 🏆 Latest Leaderboard Highlights
 
