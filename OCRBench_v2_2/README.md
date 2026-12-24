@@ -15,155 +15,36 @@ Implements the two-step evaluation pipeline (`eval.py` per-sample scoring → `g
 All scores are reported on a **0–100** scale (1 decimal place, aligned with the [OCRBench v2.2 Leaderboard](https://99franklin.github.io/ocrbench_v2/)). All 14 evaluated models are ranked together by **Average** (**bold** = best, <u>underline</u> = second best).
 - **Public Split** (2,605 samples: 1,816 EN + 789 CN): **Task-equal weighted** within each capability (average per task first, then unweighted average across tasks within a capability, then unweighted average across capabilities).
 - **Private Split** (422 samples: 297 EN + 125 CN): **Sample-equal weighted** within each capability (average over all samples within a capability, then unweighted average across capabilities).
+
+### 1. Public Split — English (8 Capabilities, 1,816 Samples, Task-Equal Weighted)
+
 <p align="center">
-  <em>Evaluated with <code>Qwen3.8-27B</code> LLM-as-a-Judge &amp; <code>tectonic</code> CDM (scale: 0–100). For full Private Split rankings, see the <a href="https://99franklin.github.io/ocrbench_v2/">Leaderboard</a>.</em>
+  <img src="./assets/leaderboard_public_en.png" alt="OCRBench v2.2 Public English Leaderboard" width="100%">
 </p>
 
-<table align="center">
-  <thead>
-    <tr>
-      <th rowspan="2" align="center">Rank</th>
-      <th rowspan="2" align="left">Model</th>
-      <th colspan="9" align="center">English (8 Capabilities, 1,816 samples)</th>
-      <th colspan="6" align="center">Chinese (5 Capabilities, 789 samples)</th>
-    </tr>
-    <tr>
-      <th align="center">Avg</th>
-      <th align="center">Rec</th>
-      <th align="center">Ref</th>
-      <th align="center">Spot</th>
-      <th align="center">Ext</th>
-      <th align="center">Par</th>
-      <th align="center">Cal</th>
-      <th align="center">Und</th>
-      <th align="center">Reas</th>
-      <th align="center">Avg</th>
-      <th align="center">Rec</th>
-      <th align="center">Ext</th>
-      <th align="center">Par</th>
-      <th align="center">Und</th>
-      <th align="center">Reas</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center">1</td>
-      <td><b>MiniCPM-V-4.7-35B-A3B</b> 🥇</td>
-      <td align="center"><b>65.3</b></td>
-      <td align="center"><u>75.8</u></td>
-      <td align="center"><u>54.9</u></td>
-      <td align="center"><u>46.7</u></td>
-      <td align="center"><u>78.0</u></td>
-      <td align="center"><b>90.5</b></td>
-      <td align="center"><b>44.6</b></td>
-      <td align="center"><u>73.4</u></td>
-      <td align="center"><b>58.8</b></td>
-      <td align="center">72.8</td>
-      <td align="center">76.4</td>
-      <td align="center">56.6</td>
-      <td align="center"><u>88.7</u></td>
-      <td align="center">79.2</td>
-      <td align="center"><u>63.0</u></td>
-    </tr>
-    <tr>
-      <td align="center">2</td>
-      <td>Qwen4-35B-A3B 🥈</td>
-      <td align="center"><u>64.0</u></td>
-      <td align="center"><b>79.2</b></td>
-      <td align="center"><b>57.1</b></td>
-      <td align="center"><b>54.0</b></td>
-      <td align="center"><b>81.4</b></td>
-      <td align="center">85.6</td>
-      <td align="center">36.9</td>
-      <td align="center">66.4</td>
-      <td align="center">50.9</td>
-      <td align="center"><b>83.7</b></td>
-      <td align="center"><b>83.3</b></td>
-      <td align="center"><b>77.5</b></td>
-      <td align="center">84.6</td>
-      <td align="center"><b>95.8</b></td>
-      <td align="center"><b>77.6</b></td>
-    </tr>
-    <tr>
-      <td align="center">3</td>
-      <td>Muse-Glimmer-1.5-30B 🥉</td>
-      <td align="center">60.1</td>
-      <td align="center">72.1</td>
-      <td align="center">53.3</td>
-      <td align="center">18.0</td>
-      <td align="center">74.3</td>
-      <td align="center"><u>86.9</u></td>
-      <td align="center"><u>44.5</u></td>
-      <td align="center"><b>78.9</b></td>
-      <td align="center"><u>52.8</u></td>
-      <td align="center"><u>75.9</u></td>
-      <td align="center"><u>81.9</u></td>
-      <td align="center">64.2</td>
-      <td align="center"><b>90.4</b></td>
-      <td align="center"><b>95.8</b></td>
-      <td align="center">47.4</td>
-    </tr>
-    <tr>
-      <td align="center">4</td>
-      <td>SenseNova-Loop-9B</td>
-      <td align="center">51.9</td>
-      <td align="center">70.8</td>
-      <td align="center">37.4</td>
-      <td align="center">2.6</td>
-      <td align="center">70.6</td>
-      <td align="center">77.6</td>
-      <td align="center">38.8</td>
-      <td align="center">68.8</td>
-      <td align="center">49.1</td>
-      <td align="center">70.4</td>
-      <td align="center">75.9</td>
-      <td align="center"><u>69.0</u></td>
-      <td align="center">80.4</td>
-      <td align="center"><u>87.5</u></td>
-      <td align="center">39.1</td>
-    </tr>
-    <tr>
-      <td align="center">5</td>
-      <td>Molmo3-8B</td>
-      <td align="center">41.9</td>
-      <td align="center">41.9</td>
-      <td align="center">32.8</td>
-      <td align="center">0.8</td>
-      <td align="center">59.0</td>
-      <td align="center">54.3</td>
-      <td align="center">33.7</td>
-      <td align="center">63.3</td>
-      <td align="center">49.5</td>
-      <td align="center">20.1</td>
-      <td align="center">7.2</td>
-      <td align="center">21.6</td>
-      <td align="center">29.8</td>
-      <td align="center">29.2</td>
-      <td align="center">12.6</td>
-    </tr>
-    <tr>
-      <td align="center">6</td>
-      <td>Apertus-v1.5-8B</td>
-      <td align="center">39.4</td>
-      <td align="center">52.6</td>
-      <td align="center">32.1</td>
-      <td align="center">2.4</td>
-      <td align="center">42.0</td>
-      <td align="center">67.2</td>
-      <td align="center">35.4</td>
-      <td align="center">52.3</td>
-      <td align="center">31.5</td>
-      <td align="center">38.3</td>
-      <td align="center">46.9</td>
-      <td align="center">25.8</td>
-      <td align="center">58.4</td>
-      <td align="center">45.8</td>
-      <td align="center">14.4</td>
-    </tr>
-  </tbody>
-</table>
+### 2. Public Split — Chinese (5 Capabilities, 789 Samples, Task-Equal Weighted)
 
-> *Note*: Evaluation contains `Qwen3.8-27B` as the LLM Judge and `tectonic` for CDM. Live LLM-as-a-Judge scores (`temperature=0`) may exhibit point fluctuations across runs due to vLLM floating-point nondeterminism.
+<p align="center">
+  <img src="./assets/leaderboard_public_cn.png" alt="OCRBench v2.2 Public Chinese Leaderboard" width="100%">
+</p>
+
+### 3. Private Split — English (8 Capabilities, 297 Samples, Sample-Equal Weighted)
+
+<p align="center">
+  <a href="https://99franklin.github.io/ocrbench_v2/">
+    <img src="./assets/leaderboard_private_en.png" alt="OCRBench v2.2 Private English Leaderboard" width="100%">
+  </a>
+</p>
+
+### 4. Private Split — Chinese (4 Capabilities, 125 Samples, Sample-Equal Weighted)
+
+<p align="center">
+  <a href="https://99franklin.github.io/ocrbench_v2/">
+    <img src="./assets/leaderboard_private_cn.png" alt="OCRBench v2.2 Private Chinese Leaderboard" width="100%">
+  </a>
+</p>
+
+> *Note*: Open-source results are evaluated with `Qwen3.8-27B` as the LLM Judge and `tectonic` for CDM. Live LLM-as-a-Judge scores (`temperature=0`) may exhibit minor ±0.1–0.8 point fluctuations across runs due to vLLM floating-point nondeterminism.
 
 ---
 
