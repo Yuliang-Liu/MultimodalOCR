@@ -5,8 +5,8 @@
 > 🚨 **Official Benchmark Upgrade: OCRBench v2 → OCRBench v2.2**  
 > We have upgraded OCRBench v2 to **OCRBench v2.2**. By comparing predictions from 6 frontier SOTA models against ground truth via an LLM, we filtered out relatively simple samples and further removed potentially ambiguous cases during human GT re-verification (retaining **3,027 challenging samples**: **2,605 Public** and **422 Private**). In addition, we refined the evaluation metrics across tasks to more faithfully reflect model capabilities.
 
-Official evaluation scripts, leaderboards, and reference examples for **OCRBench v2.2** (updated GT & evaluation metrics).  
-Implements the two-step evaluation pipeline (`eval.py` per-sample scoring → `get_score.py` capability & overall aggregation) across **30 OCR tasks** (**8 English capabilities** and **5 Chinese capabilities**).
+Evaluation scripts, leaderboards, and reference examples for **OCRBench v2.2**.  
+Implements the two-step evaluation pipeline (`eval.py` per-sample scoring → `get_score.py` capability & overall aggregation) (**8 English capabilities** and **5 Chinese capabilities**).
 
 ---
 
@@ -16,19 +16,19 @@ All scores are reported on a **0–100** scale (1 decimal place, aligned with th
 - **Public Split** (2,605 samples: 1,816 EN + 789 CN): **Task-equal weighted** within each capability (average per task first, then unweighted average across tasks within a capability, then unweighted average across capabilities).
 - **Private Split** (422 samples: 297 EN + 125 CN): **Sample-equal weighted** within each capability (average over all samples within a capability, then unweighted average across capabilities).
 
-### 1. Public Split — English (8 Capabilities, 1,816 Samples, Task-Equal Weighted)
+### 1. Public Split — English
 
 <p align="center">
   <img src="./assets/leaderboard_public_en.png" alt="OCRBench v2.2 Public English Leaderboard" width="100%">
 </p>
 
-### 2. Public Split — Chinese (5 Capabilities, 789 Samples, Task-Equal Weighted)
+### 2. Public Split — Chinese
 
 <p align="center">
   <img src="./assets/leaderboard_public_cn.png" alt="OCRBench v2.2 Public Chinese Leaderboard" width="100%">
 </p>
 
-### 3. Private Split — English (8 Capabilities, 297 Samples, Sample-Equal Weighted)
+### 3. Private Split — English
 
 <p align="center">
   <a href="https://99franklin.github.io/ocrbench_v2/">
@@ -36,7 +36,7 @@ All scores are reported on a **0–100** scale (1 decimal place, aligned with th
   </a>
 </p>
 
-### 4. Private Split — Chinese (4 Capabilities, 125 Samples, Sample-Equal Weighted)
+### 4. Private Split — Chinese
 
 <p align="center">
   <a href="https://99franklin.github.io/ocrbench_v2/">
