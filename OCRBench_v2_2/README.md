@@ -1,6 +1,6 @@
 # OCRBench v2: An Improved Benchmark for Evaluating Large Multimodal Models on Visual Text Localization and Reasoning
 
-[Project Page](https://github.com/Yuliang-Liu/MultimodalOCR) | [Paper](https://arxiv.org/abs/2501.00321) | [OCRBench v2 Leaderboard](https://huggingface.co/spaces/ling99/OCRBench-v2-leaderboard) | [Data](https://huggingface.co/datasets/ling99/OCRBench_v2_2)
+[Project Page](https://github.com/Yuliang-Liu/MultimodalOCR) | [Paper](https://arxiv.org/abs/2501.00321) | [OCRBench v2 Leaderboard](https://99franklin.github.io/ocrbench_v2/) | [Data](https://huggingface.co/datasets/ling99/OCRBench_v2_2)
 
 > 🚨 **Official Benchmark Upgrade: OCRBench v2 → OCRBench v2.2**  
 > We have upgraded OCRBench v2 to **OCRBench v2.2**. By comparing predictions from 6 frontier SOTA models against ground truth via an LLM, we filtered out relatively simple samples and further removed potentially ambiguous cases during human GT re-verification (retaining **3,027 challenging samples**: **2,605 Public** and **422 Private**). In addition, we refined the evaluation metrics across tasks to more faithfully reflect model capabilities.
