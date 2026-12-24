@@ -1,0 +1,15 @@
+# Local runtime artifacts (not for GitHub)
+bin/
+cache/
+example_eval/*_summary.json
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

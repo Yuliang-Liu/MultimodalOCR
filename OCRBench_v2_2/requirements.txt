@@ -1,0 +1,20 @@
+# Core dependencies for OCRBench v2 Evaluation (Windows / Linux)
+numpy
+pandas
+tqdm
+lxml
+lynxteds
+rapidfuzz
+jellyfish
+nltk
+sympy
+pymupdf
+rdkit
+openai
+
+# Optional / fallback dependencies (uncomment if needed)
+# opencc-python-reimplemented   # Full Traditional->Simplified Chinese conversion (falls back to built-in table if omitted)
+# jieba                         # Optional Chinese tokenizer for legacy BLEU/METEOR helper
+# python-Levenshtein            # Optional C-accelerated edit distance (rapidfuzz/jellyfish already used)
+# apted                         # Fallback tree edit distance when lynxteds is unavailable
+# zss                           # Fallback tree edit distance when lynxteds/apted are unavailable
