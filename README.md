@@ -99,6 +99,7 @@ OCRBench v2: An Improved Benchmark for Evaluating Large Multimodal Models on Vis
 </p>
 
 # News 
+* ```2026.12.24``` 🚀 We release [OCRBench v2.2](./OCRBench_v2_2/README.md). Check the latest [Leaderboard](https://99franklin.github.io/ocrbench_v2/) and [Data](https://huggingface.co/datasets/ling99/OCRBench_v2_2).
 * ```2026.09.24``` 🚀 [MDPBench](./MDPBench/README.md) has been accepted by [NeurIPS 2026 Datasets & Benchmarks Track](https://neurips.cc/Conferences/2026).
 * ```2026.04.01``` 🚀 We realese [MDPBench](./MDPBench/README.md), a benchmark for multilingual document parsing in real-world scenarios.
 * ```2026.03.31``` 🚀 The leaderboard has been updated to the latest release [Leaderboard](https://99franklin.github.io/ocrbench_v2/) (2026.03).
