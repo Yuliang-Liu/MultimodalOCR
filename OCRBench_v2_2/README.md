@@ -148,7 +148,8 @@ python -B eval_scripts/get_score.py \
 
 ## Acknowledgement
 
-We sincerely thank the authors of **PolyOCR** ([*PolyOCR-Venus: Unified OCR Foundation Models for Text-Centric Visual Intelligence*](https://arxiv.org/abs/2609.37712)) for introducing **OCRBench v2.1**. The annotation refinements and evaluation metric improvements in **OCRBench v2.2** are built further upon the foundation of OCRBench v2.1.
+- We sincerely thank the authors of **PolyOCR** ([*PolyOCR-Venus: Unified OCR Foundation Models for Text-Centric Visual Intelligence*](https://arxiv.org/abs/2609.37712)) for introducing **OCRBench v2.1**. The annotation refinements and evaluation metric improvements in **OCRBench v2.2** are built further upon the foundation of OCRBench v2.1.
+- We also thank **[LynxTEDS](https://github.com/torvexlabs/lynxteds)** (`torvexlabs/lynxteds`) for providing the fast Cython tree-edit-distance kernel integrated into `eval_scripts/TEDS_metric.py`, which accelerates TEDS-based table evaluation.
 
 ## Copyright Statement
 
