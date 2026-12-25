@@ -598,7 +598,7 @@ def _merge_multiline_md_rows(lines):
             j = i + 1
             while j < len(lines):
                 nxt = lines[j].strip()
-                if not nxt or _is_md_separator_line(nxt):
+                if not nxt or nxt.startswith("|") or _is_md_separator_line(nxt):
                     break
                 buf.append(nxt)
                 j += 1
