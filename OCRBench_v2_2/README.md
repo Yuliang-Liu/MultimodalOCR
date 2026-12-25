@@ -97,7 +97,7 @@ export LLM_JUDGE_MODEL="Qwen3.8-27B"
 export LLM_JUDGE_API_KEY="EMPTY"
 ```
 
-Results are cached automatically in `cache/llm_judge_cache.jsonl`. Pass `--offline` to `eval.py` to run without a live LLM service and evaluate only the rule-based (programmatically scored) tasks.
+LLM judge results are cached automatically in `cache/llm_judge_cache.jsonl`. Pass `--offline` to `eval.py` to run without a live LLM service and evaluate only the rule-based (programmatically scored) tasks.
 
 ---
 
