@@ -11,10 +11,6 @@ This folder archives the reference leaderboards evaluated with **`Qwen3.8-27B`**
 
 All pairwise **Pearson correlation coefficients** across the four splits are **`r ≥ 0.9996`**, showing that the three judge versions produce highly consistent overall scores.
 
-<p align="center">
-  <img src="./pearson_correlation.png" alt="OCRBench v2.2 Cross-Judge Pearson Correlation" width="100%">
-</p>
-
 | Split | Weighting | `Qwen3.5-9B` vs `Qwen3.8-27B` | `Qwen3.5-9B` vs `Gemini-3.8-Flash` | `Qwen3.8-27B` vs `Gemini-3.8-Flash` |
 | :--- | :--- | :---: | :---: | :---: |
 | **Public EN** | Task-equal | **0.9999** | **0.9997** | **0.9997** |
