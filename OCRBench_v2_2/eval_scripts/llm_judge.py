@@ -1,7 +1,7 @@
 """Shared OpenAI-compatible LLM-as-a-Judge engine for OCRBench v2.
 
 Supports:
-- Local vLLM / OpenAI-compatible endpoints (default: http://127.0.0.1:8002/v1, Qwen3.8-27B)
+- Local vLLM / OpenAI-compatible endpoints (default: http://127.0.0.1:8002/v1, Qwen3.5-9B)
 - Synchronous single-item evaluation (`judge_single`)
 - High-throughput async concurrent batch evaluation (`judge_batch`, default 8 workers)
 - Persistent local JSONL SHA-256 hash cache (`cache/llm_judge_cache.jsonl`)
@@ -29,7 +29,7 @@ except ImportError:
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8002/v1"
 DEFAULT_API_KEY = "EMPTY"
-DEFAULT_MODEL = "Qwen3.8-27B"
+DEFAULT_MODEL = "Qwen3.5-9B"
 DEFAULT_CACHE_PATH = Path(__file__).resolve().parent.parent / "cache" / "llm_judge_cache.jsonl"
 
 TRANSLATION_PROMPT_VERSION = "trans_rubric_v1"
