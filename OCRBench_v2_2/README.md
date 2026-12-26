@@ -61,7 +61,6 @@ OCRBench_v2_2/
 ├── assets/                           # Main leaderboard screenshots (Qwen3.5-9B)
 ├── judge_leaderboards/               # Alternative judges (Qwen3.8-27B, Gemini-3.8-Flash) & Pearson correlation
 │   ├── README.md                     # 3-judge comparison, Pearson r tables & screenshots
-│   ├── pearson_correlation.png       # Cross-judge Pearson correlation plot
 │   ├── qwen3.8_27b/                  # Qwen3.8-27B leaderboard screenshots
 │   └── gemini_3.8_flash/             # Gemini-3.8-Flash leaderboard screenshots
 ├── eval_scripts/
